@@ -1,0 +1,60 @@
+{
+  "name": "keygenius-pro-desktop",
+  "productName": "KeyGenius Pro",
+  "version": "5.0.0",
+  "description": "KeyGenius Pro - Advanced Keyword Research Tool (Windows desktop build of the v5 APK)",
+  "author": "KeyGenius",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-packager . \"KeyGenius Pro\" --platform=win32 --arch=x64 --out=dist-packager --overwrite --app-version=5.0.0",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.keygenius.pro",
+    "productName": "KeyGenius Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "www/icons/icon-512.png",
+      "artifactName": "KeyGeniusPro-Setup-v${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "KeyGenius Pro"
+    },
+    "portable": {
+      "artifactName": "KeyGeniusPro-v${version}-portable.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^32.2.6",
+    "electron-builder": "^25.1.8"
+  }
+}
