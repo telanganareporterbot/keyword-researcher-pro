@@ -5,11 +5,15 @@
   "description": "KeyGenius Pro - Advanced Keyword Research Tool (Windows desktop build of the v5 APK)",
   "author": "KeyGenius",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telanganareporterbot/keyword-researcher-pro.git"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "pack:win": "electron-packager . \"KeyGenius Pro\" --platform=win32 --arch=x64 --out=dist-packager --overwrite --app-version=5.0.0",
-    "dist:win": "electron-builder --win --x64"
+    "dist:win": "electron-builder --win --x64 --publish never"
   },
   "build": {
     "appId": "com.keygenius.pro",
